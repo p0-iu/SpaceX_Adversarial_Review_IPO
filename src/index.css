@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+  body, html {
+    background-color: white !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  /* Prevent page breaks inside code blocks, tables and metrics */
+  pre, table, .grid {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Ensure headings don't end up alone at bottom of page */
+  h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
